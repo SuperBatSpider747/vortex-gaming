@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* --- 1. THEME DEFINITION (Tailwind v4 Style) --- */
+@theme {
+  /* These allow you to use 'text-sun-yellow' or 'bg-deep-navy' in your JSX */
+  --color-deep-navy: #0a0b10;
+  --color-sun-yellow: #facc15;
+  --color-nebula-purple: #a855f7;
+}
+
+/* --- 2. THE VORTEX ANIMATIONS --- */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vortex-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; filter: brightness(1); }
+  50% { transform: scale(1.05); opacity: 0.8; filter: brightness(1.2); }
+}
+
+/* Custom Utility Classes */
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-vortex-pulse {
+  animation: vortex-pulse 4s ease-in-out infinite;
+}
+
+/* --- 3. BASE STYLES --- */
+:root {
+  background-color: #0a0b10;
+  color: #f8fafc;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden; /* Prevents the portal from causing a side-scroll */
+}
